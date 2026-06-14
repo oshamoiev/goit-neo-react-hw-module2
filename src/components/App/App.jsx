@@ -2,14 +2,28 @@ import "./App.css";
 import Description from "../Description/Description.jsx";
 import Options from "../Options/Options.jsx";
 import Feedback from "../Feedback/Feedback.jsx";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+const FEEDBACK_KEY = "feedback";
 
 function App () {
-  const [feedback, setFeedback] = useState({
-    good: 0,
-    neutral: 0,
-    bad: 0
+  const [feedback, setFeedback] = useState(() => {
+    const storedFeedback = localStorage.getItem(FEEDBACK_KEY);
+
+    if (storedFeedback) {
+      return JSON.parse(storedFeedback);
+    }
+
+    return {
+      good: 0,
+      neutral: 0,
+      bad: 0
+    };
   });
+
+  useEffect(() => {
+    localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedback));
+  }, [feedback]);
 
   const updateFeedback = (feedbackType) => {
     setFeedback(
@@ -35,7 +49,8 @@ function App () {
     <>
       <Description />
       <Options totalFeedback={totalFeedback} updateFeedback={updateFeedback} resetFeedback={resetFeedback} />
-      {totalFeedback === 0 ? <p>No feedback yet</p> : <Feedback feedback={feedback} positiveFeedback={positiveFeedback} />}
+      {totalFeedback === 0 ? <p>No feedback yet</p> :
+        <Feedback feedback={feedback} positiveFeedback={positiveFeedback} />}
     </>
   );
 }
