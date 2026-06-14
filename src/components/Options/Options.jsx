@@ -1,11 +1,28 @@
-const Options = () => {
+import css from "./Options.module.css";
+
+const Options = ({
+  totalFeedback,
+  updateFeedback,
+  resetFeedback
+}) => {
+
   return (
-    <>
-      <button type="button">Good</button>
-      <button type="button">Neutral</button>
-      <button type="button">Bad</button>
-      <button type="button">Reset</button>
-    </>
+    <div className={css.options}>
+      <button type="button" onClick={() => updateFeedback("good")}>
+        Good
+      </button>
+      <button type="button" onClick={() => updateFeedback("neutral")}>
+        Neutral
+      </button>
+      <button type="button" onClick={() => updateFeedback("bad")}>
+        Bad
+      </button>
+      {totalFeedback === 0 ? null : (
+        <button type="button" onClick={resetFeedback}>
+          Reset
+        </button>
+      )}
+    </div>
   );
 };
 
